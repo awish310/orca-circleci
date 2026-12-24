@@ -19,7 +19,9 @@ it only appears once a PR exists, and it cannot release an approval hold.
 2. Choose the **Write** scope. Read alone shows status and failures but cannot approve, rerun or
    cancel. Admin is never needed.
 3. Open the CircleCI panel in Orca's right sidebar and paste the token.
-4. The dashboard opens inside a folder workspace, and the plugin cannot create one. Add the
+4. Set **Organization slug** in the plugin's settings — `gh/your-org`, or `bb/your-org` on
+   Bitbucket. There is no default; the dashboard says so rather than guessing an org.
+5. The dashboard opens inside a folder workspace, and the plugin cannot create one. Add the
    folder you want it to live under once — `orca repo add --path ~/CircleCI --kind folder`
    (`--kind folder` matters; the default is `git`, which the dashboard will not match). Then
    `cci.open` writes the dashboard file into it and opens it.
@@ -34,7 +36,7 @@ say so rather than silently dropping the token.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| Organization slug | `gh/acme` | Which CircleCI org the dashboard lists |
+| Organization slug | — | Which CircleCI org the dashboard lists; required, like `gh/your-org` |
 | Excluded repositories | — | Comma-separated repo names to leave out |
 | Poll interval while running | 15s | How often a pipeline with work in flight is rechecked |
 | Poll interval when settled | 60s | How often a finished pipeline is rechecked |
@@ -58,11 +60,16 @@ going red while you do not have it open shows in the dashboard and nowhere else.
 ## Development
 
 ```bash
-orca plugin test .      # 156 tests, no network, fixtures in fixtures/
+orca plugin test .      # 207 tests, no network, fixtures in fixtures/
 orca plugin check .     # renders every panel state
 orca plugin validate .  # manifest and host calls
 ```
 
-Fixtures were captured from a real `web-app` pipeline that happened to contain a held workflow, a
-failed workflow and a passing setup workflow at once. They carry no credentials, and no test needs
-a token.
+Fixtures keep the shape of a real pipeline that happened to contain a held workflow, a failed
+workflow and a passing setup workflow at once — the counts, states and Playwright attachment
+markers are genuine, while every name, author and commit message is synthetic. They carry no
+credentials, and no test needs a token.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
