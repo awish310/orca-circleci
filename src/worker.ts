@@ -314,7 +314,21 @@ export default async function activate(orca: OrcaWorkerApi): Promise<void> {
     if (!stored) return { rows: [], nextCursor: null, repos: [], checkedAt }
 
     const settings = await orca.settings.get()
-    const orgSlug = typeof settings.orgSlug === 'string' ? settings.orgSlug : 'gh/acme'
+    // No fallback: an org is a specific person's account, and a guessed one either 404s or lists
+    // a stranger's pipelines. Better to say what is missing.
+    const orgSlug = typeof settings.orgSlug === 'string' ? settings.orgSlug.trim() : ''
+    if (orgSlug === '') {
+      return {
+        rows: [],
+        nextCursor: null,
+        repos: [],
+        checkedAt,
+        error: {
+          kind: 'notConfigured' as const,
+          message: 'Set the organization slug in the CircleCI plugin settings, like gh/your-org.'
+        }
+      }
+    }
     const excluded = new Set(
       String(settings.excludedRepos ?? '')
         .split(',')

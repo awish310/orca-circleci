@@ -2,7 +2,9 @@
   "manifestVersion": 2,
   "id": "circleci",
   "name": "CircleCI",
-  "version": "1.1.0",
+  "publisher": "awish310",
+  "license": "MIT",
+  "version": "1.2.0",
   "description": "CircleCI pipelines, approvals and failures in Orca's sidebar and dashboard.",
   "engines": {
     "orca": ">=1.4.248"
@@ -25,8 +27,8 @@
         "key": "orgSlug",
         "type": "string",
         "title": "Organization slug",
-        "description": "The CircleCI org to list pipelines for.",
-        "default": "gh/acme"
+        "description": "The CircleCI org the dashboard lists, like gh/your-org. Required for the dashboard.",
+        "default": ""
       },
       {
         "key": "excludedRepos",
@@ -93,7 +95,9 @@
       {
         "id": "dashboard",
         "title": "CircleCI",
-        "extensions": [".circleci-dashboard"],
+        "extensions": [
+          ".circleci-dashboard"
+        ],
         "entry": "src/dashboard/main.ts",
         "frame": "isolated",
         "priority": "default",

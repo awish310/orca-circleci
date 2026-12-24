@@ -288,7 +288,7 @@ test('expanding a failed job lists the failed test names', async () => {
     ready({
       'cci.failures': {
         tests: [
-          { classname: 'activation-paused-tracker.spec.ts', name: 'sends the customer to Settings', message: '' }
+          { classname: 'checkout.spec.ts', name: 'sends the customer to Billing', message: '' }
         ],
         truncated: false
       }
@@ -297,7 +297,7 @@ test('expanding a failed job lists the failed test names', async () => {
 
   await p.press({ text: 'Why' })
 
-  assert.match(text(p), /activation-paused-tracker\.spec\.ts/)
+  assert.match(text(p), /checkout\.spec\.ts/)
 })
 
 test('a failure whose message was only attachment pointers shows no message body', async () => {

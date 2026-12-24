@@ -116,6 +116,9 @@ function errorMessage(error: CircleCIErrorView): string {
     case 'unreachable':
       // Already a complete sentence; the worker, not CircleCI, is what did not answer.
       return error.message
+    case 'notConfigured':
+      // Nothing failed — the plugin has not been told where to look yet.
+      return error.message
     default:
       return `Could not reach CircleCI: ${error.message}`
   }

@@ -70,6 +70,8 @@ writeFileSync(`${repoDir}/.git/config`, CONFIG)
 function hostAtRepo(options: Parameters<typeof mockHost>[0] = {}) {
   return host({
     ...options,
+    // No default ships in the manifest any more, so every dashboard test states its own org.
+    settings: { orgSlug: 'gh/acme', ...((options.settings ?? {}) as Record<string, unknown>) },
     results: {
       'workspace.list': {
         workspaces: [
@@ -371,6 +373,22 @@ test('the project list is fetched once, not once per page of pipelines', async (
     await w.request('cci.pipelines', { mine: false, repo: null, cursor: 'page-2' })
 
     assert.equal(s.urls.filter((u) => u.includes('/insights/')).length, 1)
+  } finally {
+    s.restore()
+  }
+})
+
+test('with no organization slug set, the dashboard says so instead of guessing one', async () => {
+  const s = serve({})
+  try {
+    const w = await mountWorker(worker, {
+      host: hostAtRepo({ secrets: { token: 't' }, settings: { orgSlug: '' } })
+    })
+    const result = await w.request('cci.pipelines', { mine: false, repo: null })
+
+    assert.equal(result.error?.kind, 'notConfigured')
+    // A guessed org is someone else's: it would 404, or worse, quietly list a stranger's work.
+    assert.deepEqual(s.urls, [], 'nothing may be fetched until the org is known')
   } finally {
     s.restore()
   }

@@ -4,7 +4,7 @@ export type CircleCIErrorView = {
   /** `unreachable` is dashboard-local — the worker itself never answered — distinct from
    *  `network`, which is CircleCI's own API failing to respond; conflating the two doubled the
    *  message ("Could not reach CircleCI: Could not reach the CircleCI worker: …"). */
-  kind: 'auth' | 'notFound' | 'rateLimited' | 'network' | 'unreachable' | 'unknown'
+  kind: 'auth' | 'notFound' | 'rateLimited' | 'network' | 'unreachable' | 'notConfigured' | 'unknown'
   message: string
 }
 
