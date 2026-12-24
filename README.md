@@ -1,5 +1,7 @@
 # CircleCI for Orca
 
+![The CircleCI dashboard listing pipelines from four repositories, with a failed one opened to its failing tests and a held production approval](media/cover.png)
+
 Two surfaces, each doing one job.
 
 - **The sidebar panel** answers "did my push pass?" for the focused worktree's branch: its latest
@@ -63,7 +65,13 @@ going red while you do not have it open shows in the dashboard and nowhere else.
 orca plugin test .      # 207 tests, no network, fixtures in fixtures/
 orca plugin check .     # renders every panel state
 orca plugin validate .  # manifest and host calls
+
+node --experimental-strip-types scripts/render-cover.mjs   # regenerates media/cover.png
 ```
+
+`media/cover.png` is rendered from `src/dashboard/view.ts` and its real stylesheet, so it cannot
+drift from what the dashboard draws. The pipelines in it are invented; set `CHROME` if Chrome is
+not at the macOS default path.
 
 Fixtures keep the shape of a real pipeline that happened to contain a held workflow, a failed
 workflow and a passing setup workflow at once — the counts, states and Playwright attachment
