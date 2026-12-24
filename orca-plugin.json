@@ -1,0 +1,131 @@
+{
+  "manifestVersion": 2,
+  "id": "circleci",
+  "name": "CircleCI",
+  "version": "1.1.0",
+  "description": "CircleCI pipelines, approvals and failures in Orca's sidebar and dashboard.",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "circleci",
+        "title": "CircleCI",
+        "icon": "rocket",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "settings": [
+      {
+        "key": "orgSlug",
+        "type": "string",
+        "title": "Organization slug",
+        "description": "The CircleCI org to list pipelines for.",
+        "default": "gh/acme"
+      },
+      {
+        "key": "excludedRepos",
+        "type": "string",
+        "title": "Excluded repositories",
+        "description": "Comma-separated repository names to leave out of the pipelines list.",
+        "default": ""
+      },
+      {
+        "key": "activePollSeconds",
+        "type": "number",
+        "title": "Poll interval while running (seconds)",
+        "default": 15
+      },
+      {
+        "key": "idlePollSeconds",
+        "type": "number",
+        "title": "Poll interval when settled (seconds)",
+        "default": 60
+      },
+      {
+        "key": "pipelinesPollMinutes",
+        "type": "number",
+        "title": "Dashboard refresh (minutes)",
+        "description": "How often an open CircleCI dashboard checks CircleCI for new pipelines.",
+        "default": 5
+      },
+      {
+        "key": "notifyOnHold",
+        "type": "boolean",
+        "title": "Notify when a job needs approval",
+        "default": true
+      },
+      {
+        "key": "notifyOnFailure",
+        "type": "boolean",
+        "title": "Notify when my branch fails",
+        "default": true
+      },
+      {
+        "key": "dashboardFolder",
+        "type": "string",
+        "title": "Dashboard folder",
+        "description": "The folder workspace the CircleCI dashboard opens in. Add it to Orca once as a folder workspace.",
+        "default": "~/CircleCI"
+      }
+    ],
+    "commands": [
+      {
+        "id": "cci.open",
+        "title": "CircleCI: Pipelines",
+        "when": "global"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "cci",
+        "command": "cci.open",
+        "text": "CircleCI",
+        "icon": "rocket"
+      }
+    ],
+    "customEditors": [
+      {
+        "id": "dashboard",
+        "title": "CircleCI",
+        "extensions": [".circleci-dashboard"],
+        "entry": "src/dashboard/main.ts",
+        "frame": "isolated",
+        "priority": "default",
+        "contentKind": "text"
+      }
+    ],
+    "newFiles": [
+      {
+        "id": "dashboard",
+        "title": "CircleCI Pipelines",
+        "extension": ".circleci-dashboard"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "secrets:own"
+    },
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "notifications:show"
+    },
+    {
+      "kind": "workspace:write"
+    }
+  ]
+}
