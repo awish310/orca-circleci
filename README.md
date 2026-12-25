@@ -67,11 +67,13 @@ orca plugin check .     # renders every panel state
 orca plugin validate .  # manifest and host calls
 
 node --experimental-strip-types scripts/render-cover.mjs   # regenerates media/cover.png
+node scripts/render-icon.mjs                               # regenerates media/icon.png
 ```
 
 `media/cover.png` is rendered from `src/dashboard/view.ts` and its real stylesheet, so it cannot
-drift from what the dashboard draws. The pipelines in it are invented; set `CHROME` if Chrome is
-not at the macOS default path.
+drift from what the dashboard draws. The pipelines in it are invented. `media/icon.png` draws its
+colours from the same stylesheet. Both shell out to Chrome; set `CHROME` if it is not at the macOS
+default path.
 
 Fixtures keep the shape of a real pipeline that happened to contain a held workflow, a failed
 workflow and a passing setup workflow at once — the counts, states and Playwright attachment
