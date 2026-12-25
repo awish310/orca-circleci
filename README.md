@@ -1,5 +1,7 @@
 # CircleCI for Orca
 
+![The CircleCI dashboard listing pipelines from four repositories, with a failed one opened to its failing tests and a held production approval](media/cover.png)
+
 Two surfaces, each doing one job.
 
 - **The sidebar panel** answers "did my push pass?" for the focused worktree's branch: its latest
@@ -57,13 +59,30 @@ going red while you do not have it open shows in the dashboard and nowhere else.
   never checked for.
 - A `blocked` job is one waiting on an upstream approval, not a failure, and reads as *Waiting*.
 
+## Screenshots
+
+![The Approvals filter showing two held pipelines, one of them asking to confirm before it releases the hold](media/screenshot-approvals.png)
+
+![The Failures filter showing two broken pipelines, one opened to the tests that failed](media/screenshot-failures.png)
+
+![The same dashboard in Orca's light theme, with the failed checkout pipeline open](media/screenshot-light.png)
+
 ## Development
 
 ```bash
 orca plugin test .      # 207 tests, no network, fixtures in fixtures/
 orca plugin check .     # renders every panel state
 orca plugin validate .  # manifest and host calls
+
+node --experimental-strip-types scripts/render-cover.mjs        # media/cover.png
+node --experimental-strip-types scripts/render-screenshots.mjs  # media/screenshot-*.png
+node scripts/render-icon.mjs                                    # media/icon.png
 ```
+
+The cover and screenshots are rendered from `src/dashboard/view.ts` and its real stylesheet, so
+they cannot drift from what the dashboard draws; they only pose it, from the one invented org in
+`scripts/media-scene.mjs`. `media/icon.png` takes its colours from the same stylesheet. All three
+shell out to Chrome; set `CHROME` if it is not at the macOS default path.
 
 Fixtures keep the shape of a real pipeline that happened to contain a held workflow, a failed
 workflow and a passing setup workflow at once — the counts, states and Playwright attachment
