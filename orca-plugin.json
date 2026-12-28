@@ -4,8 +4,27 @@
   "name": "CircleCI",
   "publisher": "awish310",
   "license": "MIT",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "CircleCI pipelines, approvals and failures in Orca's sidebar and dashboard.",
+  "icon": "media/icon.png",
+  "cover": {
+    "path": "media/cover.png",
+    "alt": "The CircleCI dashboard listing pipelines from four repositories, with a failed one opened to its failing tests and a held production approval"
+  },
+  "screenshots": [
+    {
+      "path": "media/screenshot-approvals.png",
+      "alt": "The Approvals filter showing two held pipelines, one of them asking to confirm before it releases the hold"
+    },
+    {
+      "path": "media/screenshot-failures.png",
+      "alt": "The Failures filter showing two broken pipelines, one opened to the tests that failed"
+    },
+    {
+      "path": "media/screenshot-light.png",
+      "alt": "The same dashboard in Orca's light theme, with the failed checkout pipeline open"
+    }
+  ],
   "engines": {
     "orca": ">=1.4.248"
   },
